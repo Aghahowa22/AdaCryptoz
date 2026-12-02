@@ -16,8 +16,8 @@ export default function Hero() {
             Live exchange rates
           </div>
 
-          <h1 className="max-w-xl font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-[64px]">
-            Know what your money is worth.
+          <h1 className="max-w-xl font-display text-3xl font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-[54px]">
+            Know what your money is worth in other currencies.
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-6 text-blue-100/85 md:text-lg lg:mt-6 lg:text-lg lg:leading-7">
             Convert currencies instantly with clear, up-to-date exchange rates —
