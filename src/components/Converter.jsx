@@ -3,101 +3,145 @@ import { listCountries, flagUrl } from "../data/countries.js";
 import { useExchangeRates } from "../hooks/useExchangeRates.js";
 import { useNow } from "../hooks/useNow.js";
 
-const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
-];
-const DAYS = [
-  "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday",
-];
-
-function CurrencySelect({ value, onChange }) {
+function CurrencySelect({ value, onChange, label }) {
   return (
-    <>
+    <label className="relative flex shrink-0 items-center border-r border-slate-200 pr-3">
+      <span className="sr-only">{label}</span>
       <img
         src={flagUrl(value)}
-        alt="flag"
-        className="ml-2.5 h-5 w-auto self-center rounded-[20px]"
+        alt=""
+        className="ml-1 h-5 w-7 rounded-sm object-cover shadow-sm"
       />
       <select
         value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="ml-2.5 cursor-pointer bg-[#f2f2f2] outline-none"
+        onChange={(event) => onChange(event.target.value)}
+        className="cursor-pointer appearance-none bg-transparent py-2 pl-2 pr-6 text-sm font-bold text-slate-900 outline-none"
       >
         {Object.keys(listCountries).map((code) => (
-          <option key={code} value={code} className="text-black">
+          <option key={code} value={code}>
             {code}
           </option>
         ))}
       </select>
-    </>
+      <i className="bx bx-chevron-down pointer-events-none absolute right-2 text-slate-400" />
+    </label>
   );
 }
 
 export default function Converter() {
   const [from, setFrom] = useState("USD");
   const [to, setTo] = useState("GBP");
-  const [amount, setAmount] = useState("1");
+  const [amount, setAmount] = useState("100");
 
   const { rates, loading, error } = useExchangeRates(from);
   const now = useNow();
 
-  let result;
-  if (error) result = "Something went wrong......";
-  else if (loading || !rates) result = "Please wait.....";
-  else result = (Number(amount || 0) * rates[to]).toFixed(2);
+  const numericAmount = Number(amount || 0);
+  const rate = rates?.[to];
+  const result = error
+    ? "Unavailable"
+    : loading || !rates
+      ? "Calculating..."
+      : (numericAmount * rate).toLocaleString(undefined, {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
 
-  const hours = now.getHours();
-  const time = `${hours % 12 || 12} : ${String(now.getMinutes()).padStart(2, "0")} ${
-    hours >= 12 ? "PM" : "AM"
-  }`;
-  const date = `${MONTHS[now.getMonth()]} - ${now.getDate()} - ${now.getFullYear()}`;
+  const unitRate = rate
+    ? `1 ${from} = ${rate.toLocaleString(undefined, {
+        maximumFractionDigits: 4,
+      })} ${to}`
+    : "Fetching latest rate";
+
+  const swapCurrencies = () => {
+    setFrom(to);
+    setTo(from);
+  };
 
   return (
-    <div className="w-full max-w-md rounded-xl bg-white/20 p-8 md:p-12">
-      <h2 className="mb-10 text-center font-display text-xl font-bold text-[#f2f2f2]">
-        Currency Converter
-      </h2>
-
-      {/* amount */}
-      <div className="mb-8">
-        <p className="text-[#f2f2f2]">Amount</p>
-        <div className="flex rounded-md bg-[#f2f2f2] p-1.5">
-          <CurrencySelect value={from} onChange={setFrom} />
-          <input
-            type="number"
-            min="0"
-            value={amount}
-            onChange={(e) => setAmount(e.target.value)}
-            className="w-full min-w-0 rounded-md bg-[#f2f2f2] px-4 py-2.5 outline-none"
-          />
+    <div className="w-full rounded-3xl border border-white/20 bg-white p-5 shadow-[0_24px_70px_rgba(3,12,56,.28)] sm:p-7">
+      <div className="mb-6 flex items-start justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600">
+            Exchange
+          </p>
+          <h2 className="mt-1 font-display text-xl font-bold text-slate-950">
+            Currency converter
+          </h2>
         </div>
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-emerald-50 text-emerald-600">
+          <i className="bx bx-line-chart text-lg" />
+        </span>
       </div>
 
-      {/* converted to */}
-      <div className="mb-8">
-        <p className="text-[#f2f2f2]">converted to</p>
-        <div className="flex rounded-md bg-[#f2f2f2] p-1.5">
-          <CurrencySelect value={to} onChange={setTo} />
-          <div className="flex w-full items-center rounded-md bg-[#f2f2f2] px-4 py-2.5 text-sm text-neutral-500">
-            {result}
+      <div className="space-y-3">
+        <label className="block">
+          <span className="mb-2 block text-xs font-semibold text-slate-500">
+            You send
+          </span>
+          <div className="flex h-16 items-center rounded-xl border border-slate-200 bg-slate-50 px-2 transition focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100">
+            <CurrencySelect
+              value={from}
+              onChange={setFrom}
+              label="Source currency"
+            />
+            <input
+              type="number"
+              min="0"
+              step="any"
+              value={amount}
+              onChange={(event) => setAmount(event.target.value)}
+              className="w-full min-w-0 bg-transparent px-4 text-right text-xl font-bold text-slate-950 outline-none"
+            />
           </div>
+        </label>
+
+        <div className="relative h-2">
+          <button
+            type="button"
+            onClick={swapCurrencies}
+            aria-label="Swap currencies"
+            className="absolute left-1/2 top-1/2 z-10 grid h-9 w-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-4 border-white bg-brand text-white shadow-md transition hover:scale-105 active:scale-95"
+          >
+            <i className="bx bx-transfer-alt rotate-90 text-lg" />
+          </button>
         </div>
+
+        <label className="block">
+          <span className="mb-2 block text-xs font-semibold text-slate-500">
+            You receive
+          </span>
+          <div className="flex h-16 items-center rounded-xl border border-slate-200 bg-blue-50/70 px-2">
+            <CurrencySelect
+              value={to}
+              onChange={setTo}
+              label="Target currency"
+            />
+            <div
+              className="w-full px-4 text-right text-xl font-bold text-slate-950"
+              aria-live="polite"
+            >
+              {result}
+            </div>
+          </div>
+        </label>
       </div>
 
-      {/* date / time */}
-      <div>
-        <p className="text-[#f2f2f2]">Date/Time</p>
-        <div className="flex flex-wrap items-center gap-2.5 rounded-md bg-[#f2f2f2] p-4 text-sm text-neutral-700">
-          <i className="bx bxs-calendar" />
-          <p>{DAYS[now.getDay()]}</p>
-          <p>{date}</p>
-          <i className="bx bx-time" />
-          <p>{time}</p>
-        </div>
+      <div className="mt-5 flex items-center justify-between rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-500">
+        <span className="flex items-center gap-1.5 font-medium">
+          <i className="bx bx-refresh text-base text-blue-600" />
+          {unitRate}
+        </span>
+        <span className="hidden sm:inline">
+          {now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+        </span>
       </div>
 
-      <p className="p-2.5 pt-4 text-[#f2f2f2]">USD GBP BTC</p>
+      {error && (
+        <p className="mt-3 text-center text-xs font-medium text-red-600">
+          Unable to load exchange data. Please check your API configuration.
+        </p>
+      )}
     </div>
   );
 }

@@ -3,9 +3,11 @@ import Hero from "./components/Hero.jsx";
 
 export default function App() {
   return (
-    <div className="font-sans text-neutral-900">
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-950">
       {/* <Header /> */}
-      <Hero />
+      <main>
+        <Hero />
+      </main>
     </div>
   );
 }

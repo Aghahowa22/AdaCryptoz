@@ -4,65 +4,63 @@ export default function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 z-50 w-full bg-white py-4 shadow-sm">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5">
-        {/* logo */}
-        <a href="#" className="flex items-center gap-3">
-          <img
-            src="/Images/nexo-(nexo).png"
-            alt=""
-            className="h-6 w-6 rounded bg-black md:h-8 md:w-8"
-          />
-          <h4 className="text-base font-semibold md:text-xl">
-            Crypto<b className="text-brand">Z</b>
-          </h4>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-brand-dark/95 backdrop-blur-xl">
+      <nav className="mx-auto flex h-20 max-w-6xl items-center justify-between px-5 md:px-8">
+        <a
+          href="#"
+          className="flex items-center gap-2.5"
+          aria-label="CryptoZ home"
+        >
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white text-brand shadow-lg shadow-blue-950/20">
+            <i className="bx bx-transfer-alt text-2xl" />
+          </span>
+          <span className="text-xl font-bold tracking-tight text-white">
+            Crypto<span className="text-blue-300">Z</span>
+          </span>
         </a>
 
         {/* mobile menu button */}
         <button
           type="button"
-          aria-label="Open menu"
-          onClick={() => setOpen(true)}
-          className="text-2xl md:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((value) => !value)}
+          className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 text-white md:hidden"
         >
-          <i className="bx bx-menu" />
+          <i className={`bx ${open ? "bx-x" : "bx-menu"} text-2xl`} />
         </button>
 
         {/* links: inline on desktop, slide-in panel on mobile */}
-        <ul
-          className={`fixed inset-y-0 right-0 z-50 flex w-[65%] flex-col bg-brand px-4 pt-28 transition-transform duration-300 ease-out
-            md:static md:w-auto md:translate-x-0 md:flex-row md:items-center md:bg-transparent md:p-0
-            ${open ? "translate-x-0" : "translate-x-full"}`}
+        <div
+          className={`absolute inset-x-4 top-24 rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl transition-all md:static md:flex md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0 md:shadow-none ${
+            open
+              ? "translate-y-0 opacity-100"
+              : "pointer-events-none -translate-y-2 opacity-0 md:pointer-events-auto md:translate-y-0 md:opacity-100"
+          }`}
         >
-          <button
-            type="button"
-            aria-label="Close menu"
+          <a
+            href="#currency_converter"
             onClick={() => setOpen(false)}
-            className="absolute right-6 top-6 text-3xl text-white md:hidden"
+            className="block rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 md:text-white/80 md:hover:bg-white/10 md:hover:text-white"
           >
-            <i className="bx bx-x" />
-          </button>
-
-          <li className="px-2.5 py-3">
-            <a
-              href="#"
-              className="flex items-center gap-1 text-white hover:opacity-80 md:text-neutral-700 md:hover:text-black"
-            >
-              <i className="bx bx-log-in" />
-              <span className="text-sm font-bold">Sign In</span>
-            </a>
-          </li>
-
-          <li className="px-2.5 py-3">
-            <a
-              href="#"
-              className="inline-flex items-center gap-1 rounded-md bg-white/20 px-4 py-2.5 text-sm text-white hover:opacity-80 md:bg-brand"
-            >
-              <i className="bx bxs-user" />
-              <span>Get Started</span>
-            </a>
-          </li>
-        </ul>
+            Converter
+          </a>
+          <a
+            href="#about"
+            onClick={() => setOpen(false)}
+            className="block rounded-lg px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-100 md:text-white/80 md:hover:bg-white/10 md:hover:text-white"
+          >
+            About
+          </a>
+          <a
+            href="#currency_converter"
+            onClick={() => setOpen(false)}
+            className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-brand shadow-lg md:ml-2 md:mt-0 md:w-auto"
+          >
+            Convert now
+            <i className="bx bx-right-arrow-alt text-lg" />
+          </a>
+        </div>
       </nav>
     </header>
   );

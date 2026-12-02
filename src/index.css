@@ -7,7 +7,29 @@
   --color-brand-dark: #0b2271;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
+body,
+#root {
+  min-height: 100%;
+}
+
 body {
-  overflow-x: hidden;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #93c5fd;
+  color: #0f172a;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
 }
