@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Ubuntu Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #2752e7;
+  --color-brand-dark: #0b2271;
+}
+
+html,
+body {
+  overflow-x: hidden;
+}
